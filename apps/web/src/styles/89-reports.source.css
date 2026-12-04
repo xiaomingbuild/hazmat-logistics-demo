@@ -1,0 +1,92 @@
+/* Generated documents: report and closure sheet previews, and printing one
+   document on its own. */
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-12);
+}
+.report-period {
+  min-width: var(--hz-keyword-max);
+}
+.report-doc {
+  max-width: var(--hz-doc-width);
+  margin: 0 auto;
+  padding: var(--hz-doc-padding);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  background: var(--hz-color-bg-container);
+  box-shadow: var(--hz-box-shadow);
+  color: var(--hz-color-text);
+  line-height: 1.8;
+}
+.report-doc.is-sheet {
+  padding: var(--hz-space-24);
+  box-shadow: none;
+}
+.report-doc h1 {
+  margin: 0;
+  font-size: var(--hz-type-22);
+  text-align: center;
+}
+.report-doc h2 {
+  margin: var(--hz-space-20) 0 var(--hz-space-8);
+  color: var(--hz-color-primary);
+  font-size: var(--hz-type-16);
+}
+.report-doc p,
+.report-doc ol {
+  margin: 0 0 var(--hz-space-8);
+}
+.doc-subtitle {
+  color: var(--hz-color-text-secondary);
+  text-align: center;
+}
+.doc-table {
+  width: 100%;
+  margin: var(--hz-space-8) 0;
+  border-collapse: collapse;
+  font-size: var(--hz-type-14);
+}
+.doc-table th,
+.doc-table td {
+  padding: var(--hz-space-6) var(--hz-space-8);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table th {
+  background: var(--hz-color-primary-bg);
+}
+.doc-meta td:first-child {
+  width: 22%;
+  color: var(--hz-color-text-secondary);
+}
+.doc-notes {
+  margin-top: var(--hz-space-20);
+  padding-top: var(--hz-space-8);
+  border-top: var(--hz-border-width) solid var(--hz-color-border);
+  color: var(--hz-color-text-secondary);
+  font-size: var(--hz-type-13);
+}
+.doc-sign {
+  margin-top: var(--hz-space-24);
+}
+@media print {
+  body.is-printing * {
+    visibility: hidden;
+  }
+  body.is-printing .print-target,
+  body.is-printing .print-target * {
+    visibility: visible;
+  }
+  body.is-printing .print-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+  }
+}

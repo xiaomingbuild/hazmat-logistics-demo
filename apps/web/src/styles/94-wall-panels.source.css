@@ -1,0 +1,258 @@
+/* White content panels on the wall: title bar, tiles, code bars, alert stream,
+   loop strip, trend, districts, event focus, park, cost cards. */
+.screen-panel {
+  min-height: 0;
+  padding: 0 var(--hz-space-14) var(--hz-space-12);
+  border: var(--hz-border-width) solid var(--hz-wall-panel-border);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-panel);
+}
+.screen-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-8);
+  margin: 0 calc(var(--hz-space-14) * -1) var(--hz-space-10);
+  padding: var(--hz-space-6) var(--hz-space-14);
+  background: var(--hz-wall-panel-head);
+  color: var(--hz-wall-accent);
+  font-size: var(--hz-type-19);
+}
+.screen-panel h3::before {
+  content: '';
+  width: var(--hz-space-24);
+  height: var(--hz-space-14);
+  background: repeating-linear-gradient(120deg, var(--hz-wall-accent) 0 4px, transparent 4px 8px);
+}
+.screen-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--hz-space-8);
+}
+.screen-tile {
+  display: flex;
+  flex-direction: column;
+  padding: var(--hz-space-8) var(--hz-space-10);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-row-alt);
+}
+.screen-tile span {
+  font-size: var(--hz-type-14);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-tile strong,
+.screen-levels strong,
+.wall-pair strong,
+.wall-quad strong,
+.screen-park-row strong {
+  font-size: var(--hz-type-28);
+  font-variant-numeric: tabular-nums;
+  color: var(--hz-wall-accent);
+}
+.screen-tile small,
+.wall-pair small,
+.wall-quad small,
+.screen-park-row small {
+  display: block;
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-regular);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-tile strong small {
+  display: inline;
+  margin-left: var(--hz-space-4);
+}
+.screen-codebar {
+  margin-bottom: var(--hz-space-10);
+}
+.screen-codebar-track {
+  display: flex;
+  height: var(--hz-space-14);
+  margin: var(--hz-space-4) 0;
+  border-radius: var(--hz-radius-small);
+  overflow: hidden;
+}
+.screen-codebar-track span,
+.screen-codebar-legend i {
+  background: var(--code-fg);
+}
+.screen-codebar-legend {
+  display: flex;
+  gap: var(--hz-space-12);
+  font-size: var(--hz-type-14);
+}
+.screen-codebar-legend i {
+  display: inline-block;
+  width: var(--hz-space-10);
+  height: var(--hz-space-10);
+  margin-right: var(--hz-space-4);
+  border-radius: 50%;
+}
+.screen-risk {
+  display: flex;
+  justify-content: space-between;
+}
+.screen-risk div {
+  display: flex;
+  gap: var(--hz-space-14);
+}
+.screen-risk .is-high {
+  color: var(--hz-color-error-text);
+  text-decoration: underline;
+}
+.screen-stream ul,
+.screen-levels,
+.wall-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.screen-stream button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--hz-space-10);
+  width: 100%;
+  padding: var(--hz-space-6) 0;
+  border: 0;
+  border-bottom: var(--hz-border-width) dashed var(--hz-wall-panel-border);
+  background: transparent;
+  color: var(--hz-wall-text);
+  text-align: left;
+  cursor: pointer;
+}
+.screen-stream-main,
+.wall-list li > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.screen-stream-main small,
+.wall-list small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--hz-type-13);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-stream time {
+  color: var(--hz-wall-text-secondary);
+}
+.screen-levels li,
+.wall-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-12);
+  padding: var(--hz-space-4) 0;
+  border-bottom: var(--hz-border-width) dashed var(--hz-wall-panel-border);
+}
+.screen-levels span,
+.wall-note,
+.wall-empty {
+  color: var(--hz-wall-text-secondary);
+}
+.wall-pair,
+.wall-quad,
+.screen-park-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--hz-space-8);
+  margin-bottom: var(--hz-space-8);
+}
+.wall-quad,
+.screen-park-row {
+  grid-template-columns: repeat(4, 1fr);
+}
+.screen-park-row {
+  grid-template-columns: repeat(3, 1fr);
+}
+.wall-pair .is-alert,
+.wall-quad .is-alert {
+  color: var(--hz-color-error-text);
+}
+.wall-button,
+.wall-ops button {
+  padding: var(--hz-space-4) var(--hz-space-12);
+  border: 0;
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-accent);
+  color: var(--hz-wall-title);
+  font-size: var(--hz-type-14);
+  cursor: pointer;
+}
+.wall-button:disabled {
+  background: var(--hz-color-border);
+  cursor: default;
+}
+.screen-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hz-space-10);
+}
+.screen-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-2);
+  padding: var(--hz-space-8) var(--hz-space-12);
+  border: var(--hz-border-width) solid var(--hz-wall-panel-border);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-row-alt);
+  color: var(--hz-wall-text);
+  text-align: left;
+  cursor: pointer;
+}
+.screen-kpi > span {
+  font-size: var(--hz-type-15);
+  font-weight: var(--hz-weight-strong);
+}
+.screen-kpi strong {
+  font-size: var(--hz-type-36);
+  color: var(--hz-wall-accent);
+  font-variant-numeric: tabular-nums;
+}
+.screen-kpi strong small {
+  margin-left: var(--hz-space-6);
+  font-size: var(--hz-type-14);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-kpi em {
+  font-style: normal;
+  font-weight: var(--hz-weight-strong);
+  color: var(--hz-wall-accent);
+}
+.screen-benchmark {
+  font-size: var(--hz-type-12);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-arms {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--hz-space-6);
+  margin: 0 0 var(--hz-space-6);
+  padding: 0;
+  list-style: none;
+}
+.screen-arms li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--hz-space-4) 0;
+  border: var(--hz-border-width) solid var(--hz-wall-panel-border);
+  border-radius: var(--hz-radius-small);
+  font-size: var(--hz-type-12);
+}
+.screen-arms li.is-assigned {
+  background: var(--hz-color-info-bg);
+}
+.screen-arms li.is-working {
+  background: var(--hz-wall-accent);
+  color: var(--hz-wall-title);
+}
+.screen-waiting {
+  margin: 0;
+  font-size: var(--hz-type-14);
+  color: var(--hz-wall-text-secondary);
+}

@@ -1,0 +1,123 @@
+/* Copied from the chem-bio-erp prototype style.source.css, pruned and split. */
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-24);
+}
+.dashboard-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-12);
+}
+.dashboard-filters {
+  margin-bottom: 0;
+  justify-content: space-between;
+}
+.dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hz-dashboard-kpi-min)), 1fr));
+  gap: var(--hz-space-12);
+}
+.dashboard-kpi {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-6);
+  min-width: 0;
+  padding: var(--hz-space-16);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  border-radius: var(--hz-border-radius);
+  background: var(--hz-color-bg-container);
+  color: var(--hz-color-text);
+  cursor: pointer;
+}
+.dashboard-kpi:hover {
+  border-color: var(--hz-color-primary);
+  background: var(--hz-surface-selected);
+}
+.dashboard-kpi-title {
+  font-size: var(--hz-type-14);
+}
+.dashboard-kpi strong {
+  font-size: var(--hz-type-26);
+  font-weight: var(--hz-weight-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.dashboard-kpi small {
+  font-size: var(--hz-type-14);
+  font-weight: var(--hz-weight-regular);
+}
+.dashboard-kpi-scope {
+  font-size: var(--hz-type-12);
+  color: var(--hz-color-text-secondary);
+  line-height: 1.5;
+}
+.dashboard-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hz-dashboard-chart-min)), 1fr));
+  gap: var(--hz-space-24);
+}
+.dashboard-chart-grid > .dashboard-chart-card:first-child {
+  grid-column: 1/-1;
+}
+.dashboard-chart-card {
+  min-width: 0;
+}
+.dashboard-chart-card .ant-card-head-title {
+  white-space: normal;
+}
+.dashboard-chart-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-12);
+}
+.dashboard-chart-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+.dashboard-chart-scroll svg {
+  display: block;
+  width: 100%;
+  min-width: var(--hz-dashboard-svg-min);
+  max-width: var(--hz-dashboard-svg-max);
+  height: auto;
+  margin-inline: auto;
+}
+.dashboard-chart-point {
+  cursor: pointer;
+}
+.dashboard-chart-point:focus-visible {
+  outline: var(--hz-focus-width) solid var(--hz-focus-color);
+  outline-offset: var(--hz-focus-offset);
+}
+.dashboard-chart-accessible {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-6);
+}
+.dashboard-chart-accessible .ant-btn {
+  padding-inline: var(--hz-space-6);
+}
+.dashboard-comparison-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-8);
+  flex-wrap: wrap;
+}
+.dashboard-comparison-track {
+  height: var(--hz-space-14);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-bg-layout);
+  overflow: hidden;
+}
+.dashboard-comparison-track span {
+  display: block;
+  height: 100%;
+  background: var(--hz-color-primary);
+  border-radius: inherit;
+}
+.dashboard-comparison-track.actual span {
+  background: var(--hz-color-info);
+}

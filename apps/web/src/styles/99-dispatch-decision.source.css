@@ -1,0 +1,81 @@
+/* The agent's current decision under the panorama; steps light up in turn. */
+.dsp-decision {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--hz-space-16);
+  padding: var(--hz-space-10) var(--hz-space-12);
+  border: var(--hz-border-width) solid var(--hz-dispatch-panel-border);
+  border-radius: var(--hz-space-8);
+  background: color-mix(in srgb, var(--hz-dispatch-bg) 60%, transparent);
+}
+.dsp-decision-who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-2);
+  color: var(--hz-dispatch-accent);
+}
+.dsp-decision-who strong {
+  font-size: var(--hz-type-15);
+  color: var(--hz-dispatch-text);
+}
+.dsp-decision-who small {
+  font-size: var(--hz-type-12);
+  color: var(--hz-dispatch-muted);
+}
+.dsp-decision-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hz-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsp-decision-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-4);
+  min-width: 0;
+  padding-top: var(--hz-space-6);
+  border-top: 2px solid var(--hz-dispatch-line);
+  opacity: 0.35;
+  animation: dsp-step 0.4s ease-out forwards;
+  animation-delay: calc(var(--step) * 0.55s);
+}
+.dsp-decision-step {
+  font-size: var(--hz-type-12);
+  font-weight: var(--hz-weight-strong);
+  letter-spacing: 0.2em;
+  color: var(--hz-dispatch-glow);
+}
+.dsp-decision-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--hz-type-13);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--hz-dispatch-text);
+}
+.dsp-decision-text.is-good,
+.dsp-decision-text.is-info {
+  color: var(--hz-dispatch-good);
+}
+.dsp-decision-text.is-warn {
+  color: var(--hz-dispatch-warn);
+}
+.dsp-decision-text.is-bad {
+  color: var(--hz-dispatch-bad);
+}
+@keyframes dsp-step {
+  to {
+    opacity: 1;
+    border-top-color: var(--hz-dispatch-glow);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsp-decision-steps li {
+    opacity: 1;
+    border-top-color: var(--hz-dispatch-glow);
+  }
+}

@@ -1,0 +1,20 @@
+/* Public edition: the "contact for the full version" page. Token variables only. */
+.contact-gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-16);
+  max-width: var(--hz-readable-max);
+  margin: 0 auto;
+  padding: var(--hz-space-24) 0;
+}
+.contact-gate-badge {
+  display: block;
+  width: 100%;
+  max-width: var(--hz-contact-badge);
+  border-radius: var(--hz-radius-small);
+}
+.menu-full-tag {
+  margin-inline-start: var(--hz-space-6);
+  color: inherit;
+  font-size: var(--hz-type-12);
+}

@@ -1,0 +1,207 @@
+/* Copied from the chem-bio-erp prototype style.source.css, pruned and split. */
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-16);
+  margin-bottom: var(--hz-space-20);
+}
+.page-heading h2 {
+  font-size: var(--hz-type-22) !important;
+  margin: 0 !important;
+}
+.document-meta {
+  display: flex;
+  gap: var(--hz-space-14);
+  align-items: center;
+  margin-top: var(--hz-space-8);
+}
+.surface {
+  background: var(--hz-color-bg-container);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  border-radius: var(--hz-border-radius);
+  padding: var(--hz-space-20);
+  margin-bottom: var(--hz-space-18);
+  min-width: 0;
+}
+.surface h5 {
+  margin-top: 0 !important;
+  margin-bottom: var(--hz-space-16) !important;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--hz-space-8);
+  margin-bottom: var(--hz-space-16);
+}
+.section-title h5 {
+  margin-bottom: 0 !important;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hz-space-12);
+  margin-bottom: var(--hz-space-20);
+}
+.filter-bar > .ant-input-affix-wrapper {
+  width: var(--hz-filter-wide);
+}
+.filter-bar > .ant-input {
+  width: var(--hz-filter-medium);
+}
+.filter-bar > .ant-select {
+  width: var(--hz-filter-base);
+}
+.cell-link {
+  padding: 0;
+  height: auto;
+  font-variant-numeric: tabular-nums;
+}
+.ant-table-cell {
+  font-variant-numeric: tabular-nums;
+}
+.ant-table-wrapper {
+  max-width: 100%;
+  overflow: hidden;
+}
+.ant-table-cell .ant-tag {
+  white-space: nowrap;
+}
+.list-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-12);
+  margin-top: var(--hz-space-10);
+}
+.form-section .ant-form-item {
+  margin-bottom: var(--hz-space-20);
+}
+.form-section .ant-form-item-label {
+  padding-bottom: var(--hz-space-6) !important;
+}
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  padding: var(--hz-space-14) var(--hz-space-20);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  background: var(--hz-color-bg-container);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-12);
+  box-shadow: var(--hz-shadow-action);
+  z-index: var(--hz-layer-actions);
+  border-radius: var(--hz-border-radius);
+}
+.detail-fields {
+  margin-bottom: var(--hz-space-24);
+}
+a,
+button {
+  touch-action: manipulation;
+}
+.ant-descriptions-item-content {
+  overflow-wrap: anywhere;
+}
+.ant-form-item-control-input-content textarea {
+  resize: vertical;
+}
+.note-field {
+  max-width: var(--hz-breakpoint);
+  margin-bottom: var(--hz-space-22);
+}
+.note-field .ant-form-item {
+  margin-bottom: var(--hz-space-8);
+}
+.note-field textarea {
+  min-height: var(--hz-note-min-height) !important;
+}
+.inline-error {
+  margin-bottom: var(--hz-space-16);
+}
+.surface:not(.section-stack) > span.ant-typography + .ant-table-wrapper {
+  margin-top: var(--hz-space-16);
+}
+.surface:not(.section-stack) > .ant-table-wrapper + h5.ant-typography {
+  margin-top: var(--hz-space-24) !important;
+}
+.filter-actions {
+  display: flex;
+  gap: var(--hz-space-8);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.note-field .ant-upload {
+  line-height: 1;
+}
+/* Table link targets and row padding follow the shared density tokens. */
+.ant-table-cell .ant-btn-link {
+  height: var(--hz-control-height-sm);
+  padding: 0;
+  line-height: var(--hz-control-height-sm);
+}
+/* Keep the checkbox glyph compact even when a host or component preset enlarges interactive controls. */
+.ant-table-selection-column .ant-checkbox,
+.ant-table-selection-column .ant-checkbox-inner {
+  width: var(--hz-control-interactive-size) !important;
+  height: var(--hz-control-interactive-size) !important;
+}
+.ant-select:not(.ant-select-disabled) .ant-select-suffix {
+  color: var(--hz-color-text-secondary);
+}
+.ant-select-focused:not(.ant-select-disabled) .ant-select-suffix,
+.ant-select-open:not(.ant-select-disabled) .ant-select-suffix {
+  color: var(--hz-color-primary);
+}
+.table-actions {
+  display: inline-flex;
+  gap: var(--hz-space-16);
+  align-items: center;
+  white-space: nowrap;
+}
+.ant-table-cell .ant-tag {
+  margin-inline-end: 0;
+}
+.full-control {
+  width: 100%;
+}
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-12) !important;
+  margin-bottom: var(--hz-space-16);
+}
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-16);
+}
+.section-stack > * {
+  min-width: 0;
+}
+.surface.section-stack > h5 {
+  margin: 0 !important;
+}
+.section-stack > .section-actions,
+.section-stack > .ant-alert {
+  margin-bottom: 0;
+}
+.surface:not(.section-stack) > .ant-table-wrapper + .section-actions {
+  margin-top: var(--hz-space-16);
+}
+.business-operation-modal .ant-form-item-label > label {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.business-operation-modal .ant-form-item:last-child {
+  margin-bottom: 0;
+}
+/* An amount or code that must not break across lines. */
+.nowrap {
+  white-space: nowrap;
+}

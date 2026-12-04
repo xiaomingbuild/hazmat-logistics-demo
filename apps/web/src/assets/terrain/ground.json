@@ -1,0 +1,8 @@
+{
+  "hash": "3fc9aa876e86e579",
+  "size": {
+    "core": 2048,
+    "outer": 1024
+  },
+  "note": "Baked by scripts/bake-terrain.mjs; do not edit."
+}

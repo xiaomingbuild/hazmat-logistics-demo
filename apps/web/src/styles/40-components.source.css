@@ -1,0 +1,177 @@
+/* Shared components: badges, demo mark, role switcher. Token variables only. */
+
+/* Credit code colours are reserved for 绿/黄/红 codes. */
+.code-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-6);
+  padding: 0 var(--hz-space-10);
+  border-radius: var(--hz-border-radius);
+  font-size: var(--hz-type-14);
+  font-weight: var(--hz-weight-strong);
+  line-height: var(--hz-space-28);
+  white-space: nowrap;
+  border: var(--hz-border-width) solid transparent;
+}
+.code-badge .code-dot {
+  width: var(--hz-space-10);
+  height: var(--hz-space-10);
+  border-radius: 50%;
+}
+.code-badge.code-large {
+  font-size: var(--hz-type-16);
+  line-height: var(--hz-space-40);
+  padding: 0 var(--hz-space-14);
+}
+.code-green {
+  --code-fg: var(--hz-code-green);
+  --code-bg: var(--hz-code-green-bg);
+  --code-text: var(--hz-code-green);
+}
+.code-yellow {
+  --code-fg: var(--hz-code-yellow);
+  --code-bg: var(--hz-code-yellow-bg);
+  --code-text: var(--hz-code-yellow-text);
+}
+.code-red {
+  --code-fg: var(--hz-code-red);
+  --code-bg: var(--hz-code-red-bg);
+  --code-text: var(--hz-code-red);
+}
+.code-badge {
+  color: var(--code-text);
+  background: var(--code-bg);
+  border-color: var(--code-fg);
+}
+.code-badge .code-dot {
+  background: var(--code-fg);
+}
+.code-block {
+  width: var(--hz-resource-min);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hz-space-6);
+  padding: var(--hz-space-20);
+  border-radius: var(--hz-border-radius);
+  background: var(--code-fg);
+  color: var(--hz-color-bg-container);
+}
+.code-block.code-yellow {
+  color: var(--hz-code-yellow-text);
+}
+.code-block .code-qr {
+  width: var(--hz-space-48);
+  height: var(--hz-space-48);
+  fill: currentColor;
+}
+.code-block strong {
+  font-size: var(--hz-type-28);
+}
+.code-block small {
+  font-size: var(--hz-type-13);
+  text-align: center;
+}
+
+/* Alert levels: icon + wording; colour only reinforces. */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-6);
+  padding: 0 var(--hz-space-8);
+  border-radius: var(--hz-radius-small);
+  font-size: var(--hz-type-14);
+  white-space: nowrap;
+  border: var(--hz-border-width) solid var(--hz-color-border);
+}
+.level-badge.level-1 {
+  color: var(--hz-color-info-text);
+  background: var(--hz-color-info-bg);
+}
+.level-badge.level-2 {
+  color: var(--hz-color-warning-text);
+  background: var(--hz-color-warning-bg);
+  border-style: dashed;
+}
+.level-badge.level-3 {
+  color: var(--hz-color-bg-container);
+  background: var(--hz-color-error-text);
+  font-weight: var(--hz-weight-strong);
+}
+
+/* Delivery phases: one style site-wide. */
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--hz-space-8);
+  border-radius: var(--hz-radius-small);
+  font-size: var(--hz-type-12);
+  line-height: var(--hz-space-20);
+  white-space: nowrap;
+  border: var(--hz-border-width) solid currentColor;
+}
+.phase-live {
+  color: var(--hz-phase-live);
+  background: var(--hz-phase-live-bg);
+}
+.phase-next {
+  color: var(--hz-phase-next);
+  background: var(--hz-phase-next-bg);
+}
+.phase-pilot {
+  color: var(--hz-phase-pilot);
+  background: var(--hz-phase-pilot-bg);
+}
+.phase-plan {
+  color: var(--hz-phase-plan);
+  background: var(--hz-phase-plan-bg);
+  border-style: dashed;
+}
+
+.basis-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-4);
+  margin-inline-start: var(--hz-space-6);
+  padding: 0 var(--hz-space-6);
+  border-radius: var(--hz-radius-small);
+  font-size: var(--hz-type-12);
+  color: var(--hz-color-text-secondary);
+  background: var(--hz-color-bg-layout);
+  cursor: help;
+}
+.benchmark-note {
+  font-size: var(--hz-type-13);
+  color: var(--hz-color-text-secondary);
+}
+
+/* "演示数据" stays visible in the top bar of every page. */
+.demo-data-mark {
+  padding: 0 var(--hz-space-8);
+  border: var(--hz-border-width) dashed var(--hz-color-warning-border);
+  border-radius: var(--hz-radius-small);
+  color: var(--hz-color-warning-text);
+  background: var(--hz-color-warning-bg);
+  font-size: var(--hz-type-13);
+  white-space: nowrap;
+}
+.role-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-4);
+  color: var(--hz-color-text-secondary);
+}
+.role-switcher .ant-select {
+  min-width: var(--hz-filter-wide);
+}
+.function-search-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hz-space-4);
+  padding: var(--hz-space-8) 0;
+}
+.function-search-group > .ant-typography {
+  flex-basis: 100%;
+  font-size: var(--hz-type-13);
+}

@@ -1,0 +1,245 @@
+/* Schematic map. Light by default; .map-dark is used only on the command centre. */
+.schematic-map {
+  margin: 0;
+  min-width: 0;
+  --map-land: var(--hz-map-land);
+  --map-border: var(--hz-map-border);
+  --map-road: var(--hz-map-road);
+  --map-highway: var(--hz-map-highway);
+  --map-label: var(--hz-map-label);
+  --map-panel: var(--hz-color-bg-container);
+}
+.schematic-map.map-dark {
+  --map-land: var(--hz-screen-land);
+  --map-border: var(--hz-screen-border);
+  --map-road: var(--hz-screen-road);
+  --map-highway: var(--hz-screen-road);
+  --map-label: var(--hz-screen-text-secondary);
+  --map-panel: var(--hz-screen-panel);
+}
+.schematic-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map-district {
+  fill: var(--map-land);
+  stroke: var(--map-border);
+  stroke-width: 1.5;
+}
+.map-district-label {
+  fill: var(--map-label);
+  font-size: var(--hz-type-16);
+  letter-spacing: 0.2em;
+}
+.map-forbidden {
+  fill: var(--hz-map-forbidden);
+  fill-opacity: 0.12;
+  stroke: var(--hz-map-forbidden);
+  stroke-dasharray: 6 4;
+}
+.map-zone-label {
+  fill: var(--hz-map-forbidden);
+  font-size: var(--hz-type-12);
+}
+/* Traced network (高速 / 国道 / 省道, schematic): thin enough to stay dense. */
+.map-road {
+  fill: none;
+  stroke: var(--map-road);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-road-highway {
+  stroke: var(--map-highway);
+  stroke-width: 2.6;
+}
+.map-road-minor {
+  stroke-width: 1.1;
+  stroke-opacity: 0.7;
+}
+/* 乡镇 seats: small dots, no labels (orientation only). */
+.map-township {
+  fill: var(--hz-map-rail);
+  fill-opacity: 0.45;
+}
+/* Railways: the usual black-and-white dashed line (schematic). */
+.map-rail-bed,
+.map-rail-dash {
+  fill: none;
+  stroke-linejoin: round;
+}
+.map-rail-bed {
+  stroke: var(--hz-map-rail);
+  stroke-width: 2.2;
+}
+.map-rail-dash {
+  stroke: var(--hz-map-rail-dash);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+.map-hotspot {
+  fill: none;
+  stroke: var(--hz-map-hotspot);
+  stroke-width: 9;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+}
+.map-town {
+  fill: var(--map-panel);
+  stroke: var(--map-label);
+  stroke-width: 2;
+}
+.map-town-label {
+  fill: var(--map-label);
+  font-size: var(--hz-type-13);
+}
+.map-park rect {
+  fill: var(--hz-map-park);
+}
+.map-park-mark {
+  fill: var(--hz-color-bg-container);
+  font-size: var(--hz-type-14);
+  font-weight: var(--hz-weight-strong);
+}
+.map-park-label {
+  fill: var(--hz-map-park);
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-strong);
+}
+.map-dark .map-park-label {
+  fill: var(--hz-screen-accent);
+}
+.map-resource {
+  fill: var(--map-panel);
+  stroke: var(--hz-color-info);
+}
+.map-resource-mark {
+  fill: var(--hz-color-info);
+  font-size: var(--hz-type-12);
+}
+.map-route-highlight {
+  fill: none;
+  stroke: var(--hz-color-primary);
+  stroke-width: 4;
+  stroke-dasharray: 10 6;
+}
+.map-track-line {
+  fill: none;
+  stroke: var(--hz-color-primary);
+  stroke-width: 4;
+}
+.map-track-deviation {
+  fill: none;
+  stroke: var(--hz-map-forbidden);
+  stroke-width: 5;
+}
+.map-track-alarm path {
+  fill: var(--hz-map-hotspot);
+  stroke: var(--map-panel);
+}
+.map-vehicle {
+  cursor: default;
+}
+.map-vehicle[role='button'] {
+  cursor: pointer;
+}
+.map-vehicle-dot {
+  fill: var(--code-fg);
+  stroke: var(--map-panel);
+  stroke-width: 1.5;
+}
+.map-vehicle-label {
+  fill: var(--map-label);
+  font-size: var(--hz-type-12);
+  paint-order: stroke;
+  stroke: var(--map-panel);
+  stroke-width: 3;
+}
+.map-selected-ring {
+  fill: none;
+  stroke: var(--hz-color-primary);
+  stroke-width: 2.5;
+}
+.map-dark .map-selected-ring {
+  stroke: var(--hz-screen-accent);
+}
+.map-alarm-ring {
+  fill: none;
+  stroke: var(--hz-map-hotspot);
+  stroke-width: 2;
+  animation: map-pulse 1.6s ease-out infinite;
+  /* Scale around the ring itself, not the SVG canvas. */
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-vehicle:focus-visible {
+  outline: none;
+}
+.map-vehicle:focus-visible .map-vehicle-dot {
+  stroke: var(--hz-focus-color);
+  stroke-width: 3;
+}
+@keyframes map-pulse {
+  from {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.map-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-8);
+  margin-top: var(--hz-space-8);
+  font-size: var(--hz-type-12);
+  color: var(--map-label);
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-4);
+}
+.legend-swatch {
+  display: inline-block;
+  width: var(--hz-space-12);
+  height: var(--hz-space-12);
+  border-radius: 50%;
+  background: var(--code-fg);
+}
+.legend-alarm {
+  background: none;
+  border: 2px solid var(--hz-map-hotspot);
+}
+.legend-hotspot {
+  border-radius: 0;
+  height: var(--hz-space-6);
+  background: var(--hz-map-hotspot);
+}
+.legend-forbidden {
+  border-radius: 0;
+  border: var(--hz-border-width) dashed var(--hz-map-forbidden);
+  background: var(--hz-code-red-bg);
+}
+.legend-resource {
+  border-radius: var(--hz-radius-small);
+  border: var(--hz-border-width) solid var(--hz-color-info);
+  background: none;
+}
+.map-note {
+  white-space: nowrap;
+}

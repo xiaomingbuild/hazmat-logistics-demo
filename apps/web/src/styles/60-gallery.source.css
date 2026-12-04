@@ -1,0 +1,31 @@
+/* Component gallery page (components.html). */
+.gallery {
+  max-width: var(--hz-content-max);
+  margin: 0 auto;
+  padding: var(--hz-space-40) var(--hz-space-24);
+}
+.eyebrow {
+  font-size: var(--hz-type-12);
+  letter-spacing: 0.12em;
+  color: var(--hz-color-primary);
+}
+.status-wall,
+.gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-8);
+  margin: var(--hz-space-16) 0;
+}
+.gallery-maps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hz-dashboard-chart-min)), 1fr));
+  gap: var(--hz-space-24);
+}
+.gallery-dark {
+  padding: var(--hz-space-16);
+  border-radius: var(--hz-border-radius);
+  background: var(--hz-screen-bg);
+}
+.gallery-form {
+  max-width: var(--hz-dashboard-chart-min);
+}

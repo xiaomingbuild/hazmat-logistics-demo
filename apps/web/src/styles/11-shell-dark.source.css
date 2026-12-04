@@ -1,0 +1,109 @@
+/* Dark navigation, after the supply-chain scheduling prototype: slate sider,
+   translucent blue pill for the selected item, small spaced group titles. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-10);
+  height: var(--hz-header);
+  padding: 0 var(--hz-space-16);
+  border-bottom: var(--hz-border-width) solid var(--hz-sider-border);
+}
+.brand-logo {
+  flex: none;
+  width: var(--hz-space-32);
+  height: var(--hz-space-32);
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--hz-color-primary) 45%, transparent));
+}
+.brand-logo-stop-a {
+  stop-color: color-mix(in srgb, var(--hz-color-info) 70%, var(--hz-color-bg-container));
+}
+.brand-logo-stop-b {
+  stop-color: color-mix(in srgb, var(--hz-color-primary) 80%, var(--hz-color-text));
+}
+.brand-logo-shine-a {
+  stop-color: var(--hz-color-bg-container);
+  stop-opacity: 0.22;
+}
+.brand-logo-shine-b {
+  stop-color: var(--hz-color-bg-container);
+  stop-opacity: 0;
+}
+.brand-logo-river,
+.brand-logo-route {
+  fill: none;
+  stroke-linecap: round;
+}
+.brand-logo-river {
+  stroke: var(--hz-color-bg-container);
+  stroke-opacity: 0.3;
+  stroke-width: 5;
+}
+.brand-logo-route {
+  stroke: var(--hz-color-bg-container);
+  stroke-width: 2;
+}
+.brand-logo-stop {
+  fill: var(--hz-color-bg-container);
+}
+.brand-logo-hub {
+  fill: color-mix(in srgb, var(--hz-color-primary) 80%, var(--hz-color-text));
+  stroke: var(--hz-color-bg-container);
+  stroke-width: 1.6;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  min-width: 0;
+}
+.brand-text strong {
+  font-size: var(--hz-type-14);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--hz-sider-strong);
+}
+.brand-text small {
+  font-size: var(--hz-type-11);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  color: var(--hz-sider-muted);
+}
+.side-menu.ant-menu {
+  border-inline-end: 0 !important;
+  padding: var(--hz-space-12) 0;
+  background: transparent !important;
+}
+/* First level 15px with an 18px icon; second-level text starts under the first-level text. */
+.side-menu .ant-menu-submenu-title,
+.side-menu .ant-menu-item {
+  font-size: var(--hz-type-15);
+  padding-left: var(--hz-nav-indent) !important;
+}
+.side-menu .ant-menu-submenu-title .anticon {
+  font-size: var(--hz-nav-icon);
+}
+.side-menu .ant-menu-sub .ant-menu-item {
+  font-size: var(--hz-type-14);
+  padding-left: calc(var(--hz-nav-indent) + var(--hz-nav-icon) + var(--hz-nav-icon-gap)) !important;
+}
+.side-menu .ant-menu-sub.ant-menu-inline {
+  background: transparent !important;
+}
+.side-menu .ant-menu-item-selected {
+  font-weight: var(--hz-weight-strong);
+}
+.side-menu .ant-menu-submenu-selected > .ant-menu-submenu-title .anticon {
+  color: var(--hz-color-info);
+}
+/* The mobile drawer uses the same dark surface. */
+.navigation-drawer .ant-drawer-content,
+.navigation-drawer .ant-drawer-section,
+.navigation-drawer .ant-drawer-header,
+.navigation-drawer .ant-drawer-body {
+  background: var(--hz-sider-bg);
+  border-bottom-color: var(--hz-sider-border);
+}
+.navigation-drawer .ant-drawer-title,
+.navigation-drawer .ant-drawer-close {
+  color: var(--hz-sider-strong);
+}

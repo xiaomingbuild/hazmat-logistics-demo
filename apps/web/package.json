@@ -1,0 +1,31 @@
+{
+  "name": "hazmat-logistics-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run tokens && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run format:check",
+    "bake": "node scripts/bake-terrain.mjs",
+    "fake-terrain": "node scripts/fake-terrain.mjs && node scripts/route-roads.mjs && node scripts/bake-terrain.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "antd": "^6.6.5",
+    "dayjs": "^1.11.13",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "prettier": "^3.9.10",
+    "vite": "^7.3.0"
+  }
+}

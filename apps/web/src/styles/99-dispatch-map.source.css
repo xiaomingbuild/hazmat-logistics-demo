@@ -1,0 +1,64 @@
+/* County situation map on the dispatch screen: four light steps of the glow
+   colour on the night surface; counts are written on every county. */
+.dsp-live-map svg {
+  display: block;
+  width: 100%;
+  height: var(--hz-dispatch-county-map);
+}
+.dsp-county {
+  cursor: pointer;
+  outline: none;
+}
+.dsp-county path {
+  stroke: var(--hz-dispatch-glow);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--hz-dispatch-glow) 45%, transparent));
+}
+.dsp-county.is-s1 path {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 10%, var(--hz-dispatch-bg));
+}
+.dsp-county.is-s2 path {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 22%, var(--hz-dispatch-bg));
+}
+.dsp-county.is-s3 path {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 36%, var(--hz-dispatch-bg));
+}
+.dsp-county.is-s4 path {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 52%, var(--hz-dispatch-bg));
+}
+.dsp-county:hover path,
+.dsp-county:focus-visible path {
+  stroke: var(--hz-dispatch-accent);
+  stroke-width: 3;
+}
+.dsp-county text {
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--hz-dispatch-bg);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+.dsp-county-name {
+  font-size: var(--hz-type-48);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-county-num {
+  font-size: var(--hz-type-36);
+  fill: var(--hz-dispatch-accent);
+}
+.dsp-county-beacon {
+  fill: var(--hz-dispatch-warn);
+  stroke: color-mix(in srgb, var(--hz-dispatch-warn) 40%, transparent);
+  stroke-width: 14;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dsp-blink 1.6s ease-in-out infinite;
+}
+.dsp-live-map-note {
+  display: block;
+  margin-top: var(--hz-space-4);
+  font-size: var(--hz-type-12);
+  color: var(--hz-dispatch-muted);
+}

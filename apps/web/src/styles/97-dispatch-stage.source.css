@@ -1,0 +1,301 @@
+/* Dispatch screen: the collaboration panorama (SVG). Stroke widths and dash gaps
+   are graphic parameters (allowed as numbers); colours come from dispatch-*.
+   While an event is handled, the nodes and edges on its path light up and the
+   rest dims a little. */
+.dsp-panorama {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dsp-grid {
+  fill: none;
+  stroke: var(--hz-dispatch-grid);
+  stroke-width: 1;
+}
+.dsp-floor-glow {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 9%, transparent);
+}
+.dsp-agent-orbit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--hz-dispatch-core) 45%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 6;
+  animation: dsp-flow 6s linear infinite;
+}
+.dsp-col-title {
+  font-size: var(--hz-type-16);
+  letter-spacing: 0.3em;
+  fill: var(--hz-dispatch-muted);
+}
+/* Edges */
+.dsp-edge-line {
+  fill: none;
+  stroke: var(--hz-dispatch-line);
+  stroke-width: 1.4;
+}
+.dsp-edge-flow {
+  fill: none;
+  stroke: var(--hz-dispatch-glow);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 14;
+  opacity: 0.55;
+  animation: dsp-flow 2.2s linear infinite;
+}
+.dsp-edge.is-lit .dsp-edge-line {
+  stroke: color-mix(in srgb, var(--hz-dispatch-accent) 60%, transparent);
+  stroke-width: 3;
+}
+.dsp-edge.is-lit .dsp-edge-flow {
+  stroke: var(--hz-dispatch-accent);
+  stroke-width: 2.4;
+  opacity: 1;
+  animation-duration: 0.8s;
+}
+.dsp-feedback-line {
+  fill: none;
+  stroke: var(--hz-dispatch-warn);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 6;
+  opacity: 0.75;
+  animation: dsp-flow-back 3s linear infinite;
+}
+.dsp-feedback text {
+  font-size: var(--hz-type-14);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-feedback-title {
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-warn);
+}
+/* Shared node faces */
+.dsp-node {
+  outline: none;
+  transition: opacity 0.4s;
+}
+.dsp-node[role='button'] {
+  cursor: pointer;
+}
+.has-lit .dsp-node:not(.is-lit):not(.is-core) {
+  opacity: 0.72;
+}
+.dsp-halo {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 8%, transparent);
+  stroke: color-mix(in srgb, var(--hz-dispatch-glow) 22%, transparent);
+}
+.dsp-node.is-lit .dsp-halo {
+  fill: color-mix(in srgb, var(--hz-dispatch-accent) 18%, transparent);
+  stroke: var(--hz-dispatch-accent);
+}
+.dsp-face-top {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 24%, var(--hz-dispatch-bg-2));
+  stroke: var(--hz-dispatch-glow);
+  stroke-width: 1;
+}
+.dsp-face-front {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 12%, var(--hz-dispatch-bg));
+  stroke: var(--hz-dispatch-line);
+}
+.dsp-face-side {
+  fill: var(--hz-dispatch-bg);
+  stroke: var(--hz-dispatch-line);
+}
+.dsp-node.is-lit .dsp-face-top,
+.dsp-node:hover .dsp-face-top,
+.dsp-node:focus-visible .dsp-face-top {
+  fill: color-mix(in srgb, var(--hz-dispatch-accent) 42%, var(--hz-dispatch-bg-2));
+  stroke: var(--hz-dispatch-accent);
+}
+.dsp-drum-body {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 14%, var(--hz-dispatch-bg));
+  stroke: color-mix(in srgb, var(--hz-dispatch-glow) 55%, transparent);
+  stroke-width: 1;
+}
+.dsp-drum-top {
+  fill: color-mix(in srgb, var(--hz-dispatch-glow) 30%, var(--hz-dispatch-bg-2));
+  stroke: var(--hz-dispatch-glow);
+  stroke-width: 1.2;
+}
+.dsp-tag {
+  font-size: var(--hz-type-16);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-tag-sub {
+  font-size: var(--hz-type-12);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-tag-sub.is-good {
+  fill: var(--hz-dispatch-good);
+}
+.dsp-tag-num {
+  font-size: var(--hz-type-30);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-accent);
+}
+.dsp-tag-unit,
+.dsp-stage-note {
+  font-size: var(--hz-type-14);
+  font-weight: var(--hz-weight-regular);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-node.is-lit .dsp-stage-note {
+  fill: var(--hz-dispatch-text);
+}
+.dsp-stage-badge {
+  fill: var(--hz-dispatch-bg-2);
+  stroke: var(--hz-dispatch-glow);
+  stroke-width: 1.4;
+}
+.dsp-stage-short {
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-glow);
+}
+.dsp-node.is-lit .dsp-stage-badge {
+  fill: var(--hz-dispatch-accent);
+  stroke: var(--hz-dispatch-accent);
+}
+.dsp-node.is-lit .dsp-stage-short {
+  fill: var(--hz-dispatch-bg);
+}
+/* Agents */
+.dsp-drum.is-agent .dsp-drum-body {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 22%, var(--hz-dispatch-bg));
+  stroke: color-mix(in srgb, var(--hz-dispatch-core) 70%, transparent);
+}
+.dsp-drum.is-agent .dsp-drum-top {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 55%, var(--hz-dispatch-bg-2));
+  stroke: var(--hz-dispatch-core);
+}
+.dsp-halo.is-agent {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 12%, transparent);
+  stroke: color-mix(in srgb, var(--hz-dispatch-core) 40%, transparent);
+}
+.dsp-agent-ring {
+  fill: none;
+  stroke: var(--hz-dispatch-core);
+  stroke-width: 1;
+  opacity: 0;
+}
+.dsp-agent-name {
+  font-size: var(--hz-type-19);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-agent-sub {
+  font-size: var(--hz-type-13);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-node.is-agent.is-busy .dsp-drum-top {
+  fill: var(--hz-dispatch-accent);
+  stroke: var(--hz-dispatch-accent);
+  filter: drop-shadow(0 0 8px var(--hz-dispatch-accent));
+}
+.dsp-node.is-agent.is-busy .dsp-agent-ring {
+  stroke: var(--hz-dispatch-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dsp-ripple 1.4s ease-out infinite;
+}
+.dsp-node.is-agent.is-busy .dsp-agent-name {
+  fill: var(--hz-dispatch-accent);
+}
+/* Hub tower */
+.dsp-drum.is-core .dsp-drum-body {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 26%, var(--hz-dispatch-bg));
+  stroke: var(--hz-dispatch-core);
+}
+.dsp-drum.is-core .dsp-drum-top,
+.dsp-drum.is-model .dsp-drum-body {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 40%, var(--hz-dispatch-bg-2));
+  stroke: var(--hz-dispatch-core);
+}
+.dsp-drum.is-model .dsp-drum-top {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 70%, var(--hz-dispatch-bg-2));
+  stroke: color-mix(in srgb, var(--hz-dispatch-core) 60%, var(--hz-dispatch-text));
+}
+.dsp-core-beam {
+  fill: color-mix(in srgb, var(--hz-dispatch-core) 22%, transparent);
+  animation: dsp-blink 2.4s ease-in-out infinite;
+}
+.dsp-core-ripple {
+  fill: none;
+  stroke: var(--hz-dispatch-core);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dsp-ripple 3.2s ease-out infinite;
+}
+.dsp-core-ripple.is-late {
+  animation-delay: 1.6s;
+}
+.dsp-core-title {
+  font-size: var(--hz-type-20);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-core-label {
+  font-size: var(--hz-type-15);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-core-verdict {
+  font-size: var(--hz-type-19);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-accent);
+}
+/* Executors */
+.dsp-exec-slot {
+  stroke: color-mix(in srgb, var(--hz-dispatch-glow) 45%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dsp-exec-closed {
+  font-size: var(--hz-type-15);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-good);
+  opacity: 0;
+  animation: dsp-closed 0.4s ease-out 2s forwards;
+}
+.dsp-packet circle {
+  fill: var(--hz-dispatch-accent);
+}
+.dsp-packet .dsp-packet-halo {
+  fill: color-mix(in srgb, var(--hz-dispatch-accent) 30%, transparent);
+}
+.dsp-packet.is-warn circle {
+  fill: var(--hz-dispatch-warn);
+}
+.dsp-packet.is-bad circle {
+  fill: var(--hz-dispatch-bad);
+}
+@keyframes dsp-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+@keyframes dsp-flow-back {
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+@keyframes dsp-closed {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dsp-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsp-exec-closed {
+    opacity: 1;
+  }
+}

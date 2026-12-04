@@ -1,0 +1,124 @@
+/* Business flow additions: pre-trip check, stops and receipts, booking slots,
+   parking lot, monthly review. */
+.muted {
+  color: var(--hz-color-text-secondary);
+}
+.dialog-alert {
+  margin-bottom: var(--hz-space-16);
+}
+.phone-precheck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-10);
+  padding: var(--hz-space-12);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-bg-container);
+}
+.phone-precheck-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-8);
+  font-size: var(--hz-type-14);
+}
+.phone-next-stop {
+  margin: 0;
+  font-size: var(--hz-type-14);
+  font-weight: var(--hz-weight-strong);
+}
+.trip-precheck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-8);
+  margin-bottom: var(--hz-space-12);
+  font-size: var(--hz-type-14);
+}
+.trip-precheck .anticon {
+  color: var(--hz-color-success);
+}
+.trip-changes {
+  margin: var(--hz-space-12) 0 0;
+  padding-left: var(--hz-space-18);
+  color: var(--hz-color-text-secondary);
+  font-size: var(--hz-type-13);
+}
+.slots-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: var(--hz-space-18);
+  align-items: start;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hz-space-8);
+  margin-bottom: var(--hz-space-16);
+}
+.slot-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-2);
+  padding: var(--hz-space-8);
+  border: var(--hz-border-width) solid var(--hz-color-border);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-bg-container);
+  color: var(--hz-color-text);
+  font: inherit;
+  font-size: var(--hz-type-13);
+  text-align: left;
+  cursor: pointer;
+}
+.slot-cell.is-active {
+  border-color: var(--hz-color-primary);
+  background: var(--hz-color-primary-bg);
+}
+.slot-cell.is-past {
+  color: var(--hz-color-text-secondary);
+}
+.slot-cell.is-full small {
+  color: var(--hz-color-warning-text);
+  font-weight: var(--hz-weight-strong);
+}
+.slot-bar {
+  display: block;
+  height: var(--hz-space-4);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-bg-layout);
+  overflow: hidden;
+}
+.slot-bar i {
+  display: block;
+  height: 100%;
+  background: var(--hz-color-primary);
+}
+.slot-title {
+  margin: 0 0 var(--hz-space-8);
+}
+.slot-select {
+  min-width: var(--hz-picker-min);
+}
+.parking-figures {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--hz-space-12);
+}
+.parking-figures strong {
+  display: block;
+  font-size: var(--hz-type-26);
+}
+.parking-plates {
+  font-size: var(--hz-type-13);
+  line-height: 1.8;
+}
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hz-space-12);
+}
+@media (max-width: __HZ_TABLET__) {
+  .slots-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

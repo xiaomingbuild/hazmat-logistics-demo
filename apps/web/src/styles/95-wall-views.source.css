@@ -1,0 +1,324 @@
+/* Wall module: vehicle operation (rail, columns, loop strip, trend, districts, focus). */
+.wall-run {
+  display: grid;
+  grid-template-columns: var(--hz-wall-rail-width) var(--hz-wall-side) minmax(0, 1fr) var(--hz-wall-side);
+  grid-template-rows: minmax(0, 1fr) var(--hz-wall-bottom);
+  gap: var(--hz-space-12);
+  height: 100%;
+}
+.wall-col,
+.wall-center {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-12);
+  min-height: 0;
+}
+.wall-col > .screen-panel:last-child,
+.wall-grow {
+  flex: 1;
+  overflow: hidden;
+}
+.wall-map {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.wall-map .schematic-map,
+.wall-video-map .schematic-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wall-map .map-caption {
+  position: absolute;
+  right: var(--hz-space-16);
+  bottom: var(--hz-space-12);
+  flex-direction: column;
+  align-items: flex-start;
+  width: var(--hz-filter-wide);
+  margin: 0;
+}
+.wall-map .map-legend {
+  flex-direction: column;
+  gap: var(--hz-space-6);
+}
+.wall-map .schematic-map svg,
+.wall-video-map .schematic-map svg {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+.wall-bottom {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--hz-wall-side);
+  gap: var(--hz-space-12);
+}
+
+/* Closed-loop strip above the map. */
+.screen-loop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-8);
+  padding: var(--hz-space-10) var(--hz-space-14);
+  border: var(--hz-border-width) solid var(--hz-wall-panel-border);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-panel);
+}
+.screen-loop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.screen-loop-track {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-12);
+  min-width: 0;
+}
+.screen-loop-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hz-space-10);
+  font-size: var(--hz-type-16);
+  font-weight: var(--hz-weight-strong);
+  color: var(--hz-wall-accent);
+  white-space: nowrap;
+}
+.screen-loop-title small {
+  font-size: var(--hz-type-12);
+  font-weight: var(--hz-weight-regular);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-loop ol {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.screen-loop li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hz-space-2);
+  font-size: var(--hz-type-13);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-loop-dot {
+  display: grid;
+  place-items: center;
+  width: var(--hz-space-28);
+  height: var(--hz-space-28);
+  border: 2px solid var(--hz-wall-panel-border);
+  border-radius: 50%;
+  font-size: var(--hz-type-13);
+}
+.screen-loop li.is-done .screen-loop-dot {
+  border-color: var(--hz-wall-accent);
+  background: var(--hz-wall-accent);
+  color: var(--hz-wall-title);
+}
+.screen-loop li.is-current {
+  color: var(--hz-wall-accent);
+  font-weight: var(--hz-weight-strong);
+}
+.screen-loop li.is-current .screen-loop-dot {
+  border-color: var(--hz-wall-accent);
+  animation: loop-pulse 1.4s ease-in-out infinite;
+}
+@keyframes loop-pulse {
+  50% {
+    box-shadow: 0 0 0 var(--hz-space-6) var(--hz-wall-panel-head);
+  }
+}
+.screen-loop-back {
+  font-size: var(--hz-type-13);
+  color: var(--hz-wall-accent);
+  white-space: nowrap;
+}
+.screen-loop-feedback {
+  display: flex;
+  gap: var(--hz-space-10);
+}
+.screen-loop-feedback span {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hz-space-6);
+  padding: var(--hz-space-4) var(--hz-space-10);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-error-bg);
+  font-size: var(--hz-type-12);
+}
+.screen-loop-feedback strong {
+  font-size: var(--hz-type-22);
+  color: var(--hz-color-error-text);
+}
+
+/* Trend and districts. */
+.screen-trend {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.screen-axis {
+  stroke: var(--hz-wall-panel-border);
+}
+.screen-trend-bar {
+  fill: var(--hz-wall-accent);
+}
+.screen-trend-line {
+  fill: none;
+  stroke: var(--hz-color-warning);
+  stroke-width: 2.5;
+}
+.screen-now {
+  stroke: var(--hz-color-error);
+  stroke-dasharray: 4 3;
+}
+.screen-tick {
+  fill: var(--hz-wall-text-secondary);
+  font-size: var(--hz-type-12);
+}
+.screen-legend,
+.wall-reminder-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-12);
+  font-size: var(--hz-type-12);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-legend span::before,
+.wall-reminder-legend i {
+  content: '';
+  display: inline-block;
+  width: var(--hz-space-12);
+  height: var(--hz-space-6);
+  margin-right: var(--hz-space-4);
+  vertical-align: middle;
+}
+.legend-bar::before {
+  background: var(--hz-wall-accent);
+}
+.legend-line::before {
+  background: var(--hz-color-warning);
+}
+.legend-now::before {
+  border-top: 2px dashed var(--hz-color-error);
+}
+.screen-districts ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.screen-districts li {
+  display: grid;
+  grid-template-columns: var(--hz-space-48) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--hz-space-8);
+  font-size: var(--hz-type-14);
+}
+.screen-district-name {
+  white-space: nowrap;
+}
+.screen-district-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-2);
+}
+.screen-district-bars i {
+  display: block;
+  height: var(--hz-space-6);
+  border-radius: var(--hz-radius-small);
+}
+.screen-district-bars .is-moving {
+  background: var(--hz-wall-accent);
+}
+.screen-district-bars .is-alarm {
+  background: var(--hz-color-warning);
+}
+
+/* Event focus card over the map. */
+.screen-focus {
+  position: absolute;
+  top: var(--hz-space-48);
+  right: var(--hz-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-4);
+  width: var(--hz-filter-wide);
+  padding: var(--hz-space-10) var(--hz-space-12);
+  border: var(--hz-border-width) solid var(--hz-wall-panel-border);
+  border-left: var(--hz-space-4) solid var(--hz-wall-accent);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-wall-panel);
+  box-shadow: var(--hz-box-shadow);
+}
+.screen-focus.is-fresh {
+  border-left-color: var(--hz-color-error);
+  animation: loop-pulse 1.2s ease-in-out 3;
+}
+.screen-focus-head,
+.screen-focus small {
+  font-size: var(--hz-type-12);
+  color: var(--hz-wall-text-secondary);
+}
+.screen-focus p {
+  margin: 0;
+  font-size: var(--hz-type-14);
+}
+.screen-focus button {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hz-wall-accent);
+  cursor: pointer;
+}
+.map-reminder rect,
+.wall-reminder-legend i {
+  stroke: var(--hz-wall-panel);
+}
+.reminder-accident rect,
+.wall-reminder-legend .reminder-accident i {
+  fill: var(--hz-map-hotspot);
+  background: var(--hz-map-hotspot);
+}
+.reminder-crowd rect,
+.wall-reminder-legend .reminder-crowd i {
+  fill: var(--hz-phase-next);
+  background: var(--hz-phase-next);
+}
+.reminder-bend rect,
+.wall-reminder-legend .reminder-bend i {
+  fill: var(--hz-color-info);
+  background: var(--hz-color-info);
+}
+.reminder-ramp rect,
+.wall-reminder-legend .reminder-ramp i {
+  fill: var(--hz-wall-accent);
+  background: var(--hz-wall-accent);
+}
+.wall-scroll {
+  overflow: hidden;
+}
+
+.map-reminder-mark {
+  fill: var(--hz-wall-title);
+  font-size: var(--hz-type-15);
+  font-weight: var(--hz-weight-strong);
+}
+.map-reminder-label {
+  fill: var(--hz-wall-text);
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-strong);
+  paint-order: stroke;
+  stroke: var(--hz-wall-panel);
+  stroke-width: 3;
+}

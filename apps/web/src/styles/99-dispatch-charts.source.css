@@ -1,0 +1,355 @@
+/* Dispatch screen charts: alert levels, alert types ring, hourly columns,
+   credit-code stacks. Counts are always written out; the
+   colours only tell series apart. Credit green / yellow / red mean code colour. */
+.dsp-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-6);
+  margin-left: auto;
+  font-size: var(--hz-type-12);
+  font-weight: var(--hz-weight-regular);
+  letter-spacing: 0;
+  color: var(--hz-dispatch-muted);
+}
+.dsp-key i {
+  width: var(--hz-space-10);
+  height: var(--hz-space-10);
+  border-radius: var(--hz-space-2);
+  margin-left: var(--hz-space-6);
+}
+.dsp-key .is-waybill,
+.dsp-hour .is-waybill {
+  background: var(--hz-dispatch-glow);
+  fill: var(--hz-dispatch-glow);
+}
+.dsp-key .is-alarm,
+.dsp-hour .is-alarm {
+  background: var(--hz-dispatch-core);
+  fill: var(--hz-dispatch-core);
+}
+.dsp-link {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--hz-type-12);
+  font-weight: var(--hz-weight-regular);
+  letter-spacing: 0;
+  color: var(--hz-dispatch-accent);
+  cursor: pointer;
+}
+/* Top-row cards keep their content centred when the row is taller. */
+.dsp-levels,
+.dsp-donut {
+  display: flex;
+  flex-direction: column;
+}
+.dsp-levels-body,
+.dsp-donut-body {
+  flex: 1;
+}
+/* Alert levels: handled-rate gauge beside one row per level */
+.dsp-levels-body {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-20);
+}
+.dsp-gauge {
+  flex: none;
+  width: var(--hz-dispatch-donut);
+  transform: rotate(-90deg);
+}
+.dsp-gauge-track,
+.dsp-gauge-fill {
+  fill: none;
+  stroke-width: 9;
+}
+.dsp-gauge-track {
+  stroke: var(--hz-dispatch-line);
+}
+.dsp-gauge-fill {
+  stroke: var(--hz-dispatch-good);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--hz-dispatch-good) 60%, transparent));
+}
+.dsp-gauge-num,
+.dsp-gauge-label {
+  transform: rotate(90deg);
+  transform-origin: 50px 50px;
+}
+.dsp-gauge-num {
+  font-size: var(--hz-type-22);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-gauge-label {
+  font-size: var(--hz-type-11);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-level-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-12);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dsp-level-list li {
+  display: grid;
+  grid-template-columns: auto 5.5em minmax(0, 1fr) 2.5em;
+  align-items: center;
+  gap: var(--hz-space-8);
+  font-size: var(--hz-type-13);
+}
+.dsp-level-name {
+  color: var(--hz-dispatch-muted);
+}
+.dsp-level-list strong {
+  text-align: right;
+  font-size: var(--hz-type-20);
+  color: var(--hz-dispatch-text);
+}
+.dsp-level-bar {
+  display: block;
+  height: var(--hz-space-6);
+  border-radius: var(--hz-space-4);
+  background: var(--hz-dispatch-line);
+  overflow: hidden;
+}
+.dsp-level-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.dsp-level-list .is-l1 .anticon {
+  color: var(--hz-dispatch-glow);
+}
+.dsp-level-list .is-l1 .dsp-level-bar span {
+  background: var(--hz-dispatch-glow);
+}
+.dsp-level-list .is-l2 .anticon,
+.dsp-level-list .is-l2 strong {
+  color: var(--hz-dispatch-warn);
+}
+.dsp-level-list .is-l2 .dsp-level-bar span {
+  background: var(--hz-dispatch-warn);
+}
+.dsp-level-list .is-l3 .anticon,
+.dsp-level-list .is-l3 strong {
+  color: var(--hz-dispatch-bad);
+}
+.dsp-level-list .is-l3 .dsp-level-bar span {
+  background: var(--hz-dispatch-bad);
+}
+.dsp-levels-foot {
+  margin: var(--hz-space-12) 0 0;
+  padding-top: var(--hz-space-8);
+  border-top: var(--hz-border-width) solid var(--hz-dispatch-line);
+  font-size: var(--hz-type-12);
+  color: var(--hz-dispatch-muted);
+}
+/* Alert types ring */
+.dsp-donut-body {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-12);
+}
+.dsp-donut svg {
+  flex: none;
+  width: var(--hz-dispatch-donut);
+  transform: rotate(-90deg);
+}
+.dsp-donut-track {
+  fill: none;
+  stroke: var(--hz-dispatch-line);
+  stroke-width: 12;
+}
+.dsp-donut-seg {
+  fill: none;
+  stroke-width: 12;
+}
+.dsp-donut-total,
+.dsp-donut-unit {
+  transform: rotate(90deg);
+  transform-origin: 55px 55px;
+}
+.dsp-donut-total {
+  font-size: var(--hz-type-22);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-dispatch-text);
+}
+.dsp-donut-unit {
+  font-size: var(--hz-type-11);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-legend {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--hz-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--hz-type-12);
+}
+.dsp-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-6);
+  padding: var(--hz-space-2) 0;
+  color: var(--hz-dispatch-muted);
+}
+.dsp-legend i {
+  width: var(--hz-space-8);
+  height: var(--hz-space-8);
+  border-radius: var(--hz-space-2);
+}
+.dsp-legend strong {
+  margin-left: auto;
+  color: var(--hz-dispatch-text);
+}
+.dsp-donut-seg.is-c1 {
+  stroke: var(--hz-dispatch-cat-1);
+}
+.dsp-donut-seg.is-c2 {
+  stroke: var(--hz-dispatch-cat-2);
+}
+.dsp-donut-seg.is-c3 {
+  stroke: var(--hz-dispatch-cat-3);
+}
+.dsp-donut-seg.is-c4 {
+  stroke: var(--hz-dispatch-cat-4);
+}
+.dsp-donut-seg.is-c5 {
+  stroke: var(--hz-dispatch-cat-5);
+}
+.dsp-donut-seg.is-c6 {
+  stroke: var(--hz-dispatch-cat-6);
+}
+.dsp-legend .is-c1,
+.dsp-stack .is-c1 {
+  background: var(--hz-dispatch-cat-1);
+}
+.dsp-legend .is-c2,
+.dsp-stack .is-c2 {
+  background: var(--hz-dispatch-cat-2);
+}
+.dsp-legend .is-c3,
+.dsp-stack .is-c3 {
+  background: var(--hz-dispatch-cat-3);
+}
+.dsp-legend .is-c4,
+.dsp-stack .is-c4 {
+  background: var(--hz-dispatch-cat-4);
+}
+.dsp-legend .is-c5,
+.dsp-stack .is-c5 {
+  background: var(--hz-dispatch-cat-5);
+}
+.dsp-legend .is-c6,
+.dsp-stack .is-c6 {
+  background: var(--hz-dispatch-cat-6);
+}
+/* Hourly columns: the chart takes the free height, totals sit under it. */
+.dsp-hourly {
+  display: flex;
+  flex-direction: column;
+}
+.dsp-hourly svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.dsp-hourly-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hz-space-8);
+  margin: var(--hz-space-8) 0 0;
+  padding: var(--hz-space-8) 0 0;
+  border-top: var(--hz-border-width) solid var(--hz-dispatch-line);
+  list-style: none;
+}
+.dsp-hourly-totals li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--hz-space-4);
+}
+.dsp-hourly-totals small {
+  font-size: var(--hz-type-12);
+  color: var(--hz-dispatch-muted);
+}
+.dsp-hourly-totals small:first-child {
+  flex-basis: 100%;
+}
+.dsp-hourly-totals strong {
+  font-size: var(--hz-type-20);
+  color: var(--hz-dispatch-text);
+}
+.dsp-axis line {
+  stroke: var(--hz-dispatch-line);
+  stroke-dasharray: 2 4;
+}
+.dsp-axis text,
+.dsp-axis-label {
+  font-size: var(--hz-type-11);
+  fill: var(--hz-dispatch-muted);
+}
+.dsp-hour rect {
+  rx: 1.5;
+}
+.dsp-hour.is-future rect {
+  opacity: 0.15;
+}
+.dsp-hour.is-now rect {
+  animation: dsp-blink 1.4s ease-in-out infinite;
+}
+/* Credit-code stacks */
+.dsp-stack + .dsp-stack {
+  margin-top: var(--hz-space-12);
+}
+.dsp-stack-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--hz-type-13);
+  color: var(--hz-dispatch-text);
+}
+.dsp-stack-head small {
+  color: var(--hz-dispatch-muted);
+}
+.dsp-stack-bar {
+  display: flex;
+  gap: var(--hz-space-2);
+  height: var(--hz-space-10);
+  margin: var(--hz-space-4) 0;
+}
+.dsp-stack-bar span {
+  border-radius: var(--hz-space-2);
+}
+.dsp-stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hz-space-12);
+  font-size: var(--hz-type-12);
+  color: var(--hz-dispatch-muted);
+}
+.dsp-stack-legend i {
+  display: inline-block;
+  width: var(--hz-space-8);
+  height: var(--hz-space-8);
+  margin-right: var(--hz-space-4);
+  border-radius: var(--hz-space-2);
+}
+.dsp-stack .is-green {
+  background: var(--hz-code-green);
+}
+.dsp-stack .is-yellow {
+  background: var(--hz-code-yellow);
+}
+.dsp-stack .is-red {
+  background: var(--hz-code-red);
+}

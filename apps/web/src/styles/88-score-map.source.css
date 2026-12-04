@@ -1,0 +1,109 @@
+/* County score map: five sequential steps of the primary colour. */
+.dash-row.is-map {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+}
+.score-map svg {
+  display: block;
+  width: 100%;
+  max-height: var(--hz-dashboard-svg-max);
+}
+.score-map-county {
+  cursor: pointer;
+  outline: none;
+}
+.score-map-county path {
+  stroke: var(--hz-color-bg-container);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: filter 0.2s;
+}
+.score-map-county:hover path,
+.score-map-county:focus-visible path {
+  filter: brightness(1.08) drop-shadow(0 4px 8px color-mix(in srgb, var(--hz-color-primary) 40%, transparent));
+  stroke: var(--hz-color-primary);
+}
+.score-map-county.is-s1 path,
+.score-map-legend .is-s1 {
+  fill: color-mix(in srgb, var(--hz-color-primary) 14%, var(--hz-color-bg-container));
+  background: color-mix(in srgb, var(--hz-color-primary) 14%, var(--hz-color-bg-container));
+}
+.score-map-county.is-s2 path,
+.score-map-legend .is-s2 {
+  fill: color-mix(in srgb, var(--hz-color-primary) 30%, var(--hz-color-bg-container));
+  background: color-mix(in srgb, var(--hz-color-primary) 30%, var(--hz-color-bg-container));
+}
+.score-map-county.is-s3 path,
+.score-map-legend .is-s3 {
+  fill: color-mix(in srgb, var(--hz-color-primary) 48%, var(--hz-color-bg-container));
+  background: color-mix(in srgb, var(--hz-color-primary) 48%, var(--hz-color-bg-container));
+}
+.score-map-county.is-s4 path,
+.score-map-legend .is-s4 {
+  fill: color-mix(in srgb, var(--hz-color-primary) 66%, var(--hz-color-bg-container));
+  background: color-mix(in srgb, var(--hz-color-primary) 66%, var(--hz-color-bg-container));
+}
+.score-map-county.is-s5 path,
+.score-map-legend .is-s5 {
+  fill: color-mix(in srgb, var(--hz-color-primary) 86%, var(--hz-color-bg-container));
+  background: color-mix(in srgb, var(--hz-color-primary) 86%, var(--hz-color-bg-container));
+}
+.score-map-county text {
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--hz-color-bg-container);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.score-map-name {
+  font-size: var(--hz-type-22);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-ink);
+}
+.score-map-score {
+  font-size: var(--hz-type-26);
+  font-weight: var(--hz-weight-strong);
+  fill: var(--hz-color-primary);
+}
+.score-map-rate {
+  font-size: var(--hz-type-19);
+  fill: var(--hz-color-text-secondary);
+}
+.score-map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hz-space-4);
+  margin-top: var(--hz-space-8);
+  font-size: var(--hz-type-12);
+  color: var(--hz-color-text-secondary);
+}
+.score-map-legend i {
+  width: var(--hz-space-24);
+  height: var(--hz-space-10);
+  border-radius: var(--hz-space-2);
+}
+@media (max-width: 1100px) {
+  .dash-row.is-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On the two darkest steps the labels turn light. */
+.score-map-county.is-s4 text,
+.score-map-county.is-s5 text {
+  fill: var(--hz-color-bg-container);
+  stroke: color-mix(in srgb, var(--hz-color-primary) 70%, var(--hz-ink));
+}
+/* Beside the map the ranking card is as tall as the map: the rows spread over it. */
+.dash-row.is-map .dash-card {
+  display: flex;
+  flex-direction: column;
+}
+.dash-row.is-map .score-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.dash-row.is-map .score-bar {
+  height: var(--hz-space-20);
+}

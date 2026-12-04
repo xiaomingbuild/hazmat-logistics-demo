@@ -1,0 +1,170 @@
+/* Cost dashboard, evaluation views and charts (light pages). */
+.kpi-group-title {
+  margin: var(--hz-space-8) 0 var(--hz-space-12) !important;
+  font-size: var(--hz-type-16);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--hz-kpi-min), 1fr));
+  gap: var(--hz-space-16);
+  margin-bottom: var(--hz-space-24);
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-8);
+  margin-bottom: 0;
+}
+.kpi-card.is-pending {
+  border-style: dashed;
+}
+.kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--hz-space-8);
+}
+.kpi-head h5 {
+  margin: 0 !important;
+}
+.kpi-value strong {
+  font-size: var(--hz-type-36);
+  font-variant-numeric: tabular-nums;
+  margin-right: var(--hz-space-6);
+}
+.kpi-value span {
+  color: var(--hz-color-text-secondary);
+}
+.kpi-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hz-space-4);
+  font-weight: var(--hz-weight-strong);
+}
+.kpi-change.is-better {
+  color: var(--hz-color-primary);
+}
+.kpi-change.is-worse {
+  color: var(--hz-color-error-text);
+}
+.kpi-change.is-pending {
+  color: var(--hz-color-warning-text);
+}
+.kpi-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--hz-space-4) var(--hz-space-12);
+  margin: 0;
+  font-size: var(--hz-type-14);
+}
+.kpi-facts dt {
+  color: var(--hz-color-text-secondary);
+}
+.kpi-facts dd {
+  margin: 0;
+}
+.kpi-process {
+  margin: 0;
+  padding-left: var(--hz-space-20);
+  font-size: var(--hz-type-14);
+}
+.kpi-drill {
+  align-self: flex-start;
+  padding: 0;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hz-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bar-list-row {
+  display: grid;
+  grid-template-columns: var(--hz-filter-max) minmax(0, 1fr) var(--hz-filter-max);
+  align-items: center;
+  gap: var(--hz-space-12);
+  width: 100%;
+  padding: var(--hz-space-6) var(--hz-space-8);
+  border: 0;
+  border-radius: var(--hz-radius-small);
+  background: transparent;
+  color: var(--hz-color-text);
+  text-align: left;
+}
+button.bar-list-row {
+  cursor: pointer;
+}
+button.bar-list-row:hover {
+  background: var(--hz-surface-selected);
+}
+.bar-list-track {
+  height: var(--hz-space-12);
+  border-radius: var(--hz-radius-small);
+  background: var(--hz-color-bg-layout);
+  overflow: hidden;
+}
+.bar-list-track span {
+  display: block;
+  height: 100%;
+  background: var(--hz-color-primary);
+}
+.bar-list-value {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+.bar-list-value small {
+  font-size: var(--hz-type-12);
+  color: var(--hz-color-text-secondary);
+}
+
+.column-chart {
+  margin: 0;
+}
+.column-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-grid {
+  stroke: var(--hz-color-border);
+  stroke-dasharray: 4 4;
+}
+.chart-tick {
+  fill: var(--hz-color-text-secondary);
+  font-size: var(--hz-type-12);
+}
+.chart-value {
+  fill: var(--hz-color-text);
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-strong);
+}
+.chart-bar {
+  fill: var(--hz-color-primary);
+}
+.chart-baseline {
+  stroke: var(--hz-color-warning);
+  stroke-width: 2;
+  stroke-dasharray: 8 4;
+}
+.chart-baseline-label {
+  fill: var(--hz-color-warning-text);
+  font-size: var(--hz-type-12);
+}
+.chart-caption {
+  font-size: var(--hz-type-12);
+  color: var(--hz-color-text-secondary);
+}
+
+.focus-grid,
+.ranking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--hz-kpi-min), 1fr));
+  gap: var(--hz-space-16);
+}
+.focus-card strong {
+  font-size: var(--hz-type-26);
+}

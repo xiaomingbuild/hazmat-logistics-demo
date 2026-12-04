@@ -1,0 +1,144 @@
+/* Copied from the chem-bio-erp prototype style.source.css, pruned and split. */
+@media (max-width: __HZ_DESKTOP__) {
+  .workspace {
+    padding: var(--hz-space-18);
+  }
+  .desktop-nav {
+    width: var(--hz-sidebar-compact) !important;
+    min-width: var(--hz-sidebar-compact) !important;
+    max-width: var(--hz-sidebar-compact) !important;
+  }
+  .main-layout {
+    margin-left: var(--hz-sidebar-compact);
+  }
+  .surface {
+    padding: var(--hz-space-16);
+  }
+}
+@media (max-width: __HZ_TABLET__) {
+  .desktop-nav {
+    display: none;
+  }
+  .main-layout {
+    margin-left: 0;
+  }
+  .mobile-menu {
+    display: inline-flex;
+  }
+  .function-search-label {
+    display: none;
+  }
+  .topbar {
+    padding: 0 var(--hz-space-16) !important;
+  }
+  .workspace {
+    padding: var(--hz-space-16);
+  }
+  .topbar .ant-breadcrumb li:nth-last-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: __HZ_TABLET__) {
+  .action-bar {
+    position: static;
+  }
+}
+@media (max-width: __HZ_MOBILE__) {
+  .workspace {
+    padding: var(--hz-space-12);
+  }
+  .surface {
+    padding: var(--hz-space-14);
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: var(--hz-space-16);
+  }
+  .page-heading h2 {
+    font-size: var(--hz-type-19) !important;
+  }
+  .current-user {
+    display: none;
+  }
+  .filter-bar > * {
+    max-width: 100%;
+  }
+  .filter-bar > .ant-input-affix-wrapper {
+    width: 100%;
+  }
+  .filter-bar > .ant-input {
+    width: calc(50% - var(--hz-space-6));
+  }
+  .document-meta {
+    gap: var(--hz-space-6);
+    flex-wrap: wrap;
+  }
+  .action-bar {
+    position: static;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: var(--hz-space-12);
+  }
+  .action-bar .ant-space {
+    flex-wrap: wrap;
+  }
+  .ant-tabs-nav-list {
+    font-size: var(--hz-type-13);
+  }
+  .ant-drawer-body {
+    padding: var(--hz-space-16) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: __HZ_MOBILE__) {
+  .desktop-task-table {
+    display: none;
+  }
+  .note-field {
+    margin-bottom: var(--hz-space-12);
+  }
+}
+@media (pointer: coarse) {
+  .ant-table-cell .ant-btn-link {
+    min-height: var(--hz-control-height);
+  }
+}
+@media (max-width: __HZ_TABLET__) {
+  .topbar .ant-breadcrumb li:not(:last-child) {
+    display: none;
+  }
+}
+@media print {
+  .desktop-nav,
+  .topbar,
+  .ant-tabs-nav,
+  .filter-bar,
+  .page-heading > button,
+  .inline-error,
+  .ant-table-pagination {
+    display: none !important;
+  }
+  .main-layout {
+    margin: 0;
+  }
+  .workspace {
+    max-width: none;
+    padding: 0;
+  }
+  .surface {
+    border: 0;
+    padding: 0;
+  }
+  .ant-table-content {
+    overflow: visible !important;
+  }
+  .ant-table-wrapper {
+    overflow: visible;
+  }
+}

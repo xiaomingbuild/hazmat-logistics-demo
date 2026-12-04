@@ -1,0 +1,51 @@
+/* Object profiles and entity links. */
+.entity-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hz-color-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.entity-link:hover {
+  text-decoration: underline;
+}
+.profile-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--hz-kpi-min), 1fr));
+  gap: var(--hz-space-24);
+  align-items: start;
+}
+.line-chart {
+  margin: 0 0 var(--hz-space-12);
+}
+.line-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--hz-color-primary);
+  stroke-width: 2.5;
+}
+.chart-dot {
+  fill: var(--hz-color-bg-container);
+  stroke: var(--hz-color-primary);
+  stroke-width: 2;
+}
+.chart-threshold line {
+  stroke: var(--hz-color-text-secondary);
+  stroke-dasharray: 6 4;
+}
+.chart-threshold text {
+  fill: var(--hz-color-text-secondary);
+  font-size: var(--hz-type-12);
+}
+.chart-threshold.is-warn line {
+  stroke: var(--hz-code-yellow);
+}
+.chart-threshold.is-red line {
+  stroke: var(--hz-code-red);
+}

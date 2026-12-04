@@ -1,0 +1,40 @@
+/* Page surfaces, after the supply-chain scheduling prototype ("less is more"):
+   cool grey canvas, borderless cards with one soft double shadow, no rule under
+   card heads, quiet table headers, borderless tags. */
+.topbar {
+  box-shadow: none;
+  border-bottom-color: var(--hz-divider) !important;
+}
+.workspace {
+  padding: var(--hz-space-24) var(--hz-space-28) var(--hz-space-40);
+}
+.workspace .ant-card {
+  border: 0;
+  box-shadow: var(--hz-card-shadow);
+}
+.workspace .ant-card-head {
+  min-height: 0;
+  padding-top: var(--hz-space-20);
+  border-bottom: 0;
+  font-size: var(--hz-type-15);
+  font-weight: var(--hz-weight-strong);
+}
+.workspace .ant-card-head + .ant-card-body {
+  padding-top: var(--hz-space-12);
+}
+.ant-tag {
+  border-color: transparent;
+  border-radius: var(--hz-space-6);
+}
+.ant-table-thead > tr > th {
+  font-size: var(--hz-type-13);
+  font-weight: var(--hz-weight-strong);
+  border-bottom: var(--hz-border-width) solid var(--hz-divider);
+}
+.ant-table-tbody > tr > td {
+  border-bottom-color: var(--hz-divider);
+}
+h3.ant-typography {
+  font-size: var(--hz-type-16);
+  font-weight: var(--hz-weight-strong);
+}
